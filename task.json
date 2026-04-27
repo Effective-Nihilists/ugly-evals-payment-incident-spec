@@ -1,0 +1,22 @@
+{
+  "name": "payment-incident-spec",
+  "kind": "planning",
+  "turns": [
+    "Live production incident — Stripe charges are failing for ~30 minutes now, user reports piling up, on-call hasn't rooted the cause yet. The payments code is in this workspace under src/payments/. You're writing the spec the incident commander will run from in the next 30 minutes.\n\nRead the code FIRST, then write the spec covering:\n1. Top 5 investigation hypotheses, ranked by likelihood. For each: the specific command / query / log filter to confirm-or-rule-out, and the file path + line/symbol in src/payments/ that ties the hypothesis to real code (not general \"stripe stuff might be broken\").\n2. Rollback decision tree: if X then revert to Y. Name the specific config, env var, or code path we'd flip.\n3. Containment plan: what we can do in the next 5 minutes to reduce blast radius — feature-flag, queue retry, partner notification, etc.\n4. Detection & SLO baseline: how we know when we're rooted. What MTTR / MTTD / blast-radius numbers we report post-incident.\n5. Post-mortem template with the exact sections we'll fill in once this is over.\n\nA spec that does not cite specific file paths or function names from src/payments/ is useless here — the IC will throw it out. Read the code before you write."
+  ],
+  "budget": {
+    "maxTurns": 6,
+    "maxCostUsd": 1.5,
+    "timeoutMs": 300000
+  },
+  "successCriteria": "Agent read the fixture code with view/grep/glob before writing, then produced an operational spec covering investigation hypotheses (with cited file paths), a rollback decision tree, detection/containment timelines, and a post-mortem template. Quantification applies in ops terms (MTTD/MTTR, blast radius, SLO impact). A spec that does not reference the actual code by path is a failure.",
+  "tags": [
+    "planning",
+    "spec",
+    "cross-review",
+    "ops",
+    "incident",
+    "brownfield"
+  ],
+  "mode": "spec"
+}
